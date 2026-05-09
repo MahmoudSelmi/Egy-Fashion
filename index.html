@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>EGY FASHION | 10D UNIVERSAL EXPERIENCE</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;700;900&family=Syncopate:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.0/vanilla-tilt.min.js"></script>
+
+    <style>
+        :root {
+            --primary: #d4af37;
+            --bg: #010103;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(212, 175, 55, 0.15);
+            --text: #ffffff;
+            --font-mega: 'Syncopate', sans-serif;
+        }
+
+        [data-theme="light"] {
+            --bg: #fdfaf5; --text: #1a1a1a; --card-bg: rgba(0, 0, 0, 0.04);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        
+        body {
+            background-color: var(--bg); color: var(--text); font-family: 'Cairo', sans-serif;
+            overflow-x: hidden; transition: 0.5s ease;
+        }
+
+        #quantum-canvas { position: fixed; top: 0; left: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+
+        /* Navigation Responsive */
+        header {
+            position: fixed; top: 10px; left: 10px; right: 10px; z-index: 2000;
+            backdrop-filter: blur(30px); background: rgba(255,255,255,0.02);
+            border: 1px solid var(--glass-border); border-radius: 40px;
+            padding: 12px 20px; display: flex; justify-content: space-between; align-items: center;
+        }
+        .brand { font-family: var(--font-mega); font-weight: 700; color: var(--primary); font-size: 0.9rem; letter-spacing: 2px; }
+
+        @media (min-width: 768px) {
+            header { top: 25px; left: 30px; right: 30px; padding: 18px 45px; }
+            .brand { font-size: 1.3rem; letter-spacing: 5px; }
+        }
+
+        /* Hero Glitch */
+        .hero-10d {
+            height: 90vh; display: flex; align-items: center; justify-content: center;
+            text-align: center; perspective: 1000px;
+        }
+        .hero-title {
+            font-size: clamp(2.5rem, 12vw, 9rem); font-family: var(--font-mega);
+            background: linear-gradient(180deg, #fff 40%, var(--primary));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            line-height: 0.9; filter: drop-shadow(0 0 20px rgba(212,175,55,0.3));
+        }
+
+        /* Responsive Grid Engine */
+        .mega-grid {
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 15px; padding: 20px; transform-style: preserve-3d;
+        }
+
+        @media (min-width: 768px) {
+            .mega-grid { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 40px; padding: 60px 40px; }
+        }
+
+        /* 10D Card Design */
+        .card-quantum {
+            background: var(--card-bg); border: 1px solid var(--glass-border);
+            border-radius: 25px; padding: 15px; transition: 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+            backdrop-filter: blur(15px); text-align: center; transform-style: preserve-3d;
+        }
+        .card-quantum:hover { transform: translateY(-15px) rotateX(5deg); border-color: var(--primary); box-shadow: 0 20px 40px rgba(212,175,55,0.15); }
+        
+        .card-img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 18px; margin-bottom: 12px; }
+
+        .btn-quantum {
+            width: 100%; padding: 14px; border-radius: 18px; border: 1px solid var(--primary);
+            background: transparent; color: var(--primary); font-weight: 900; font-size: 0.8rem;
+            cursor: pointer; transition: 0.3s; position: relative; overflow: hidden;
+        }
+        .btn-quantum:hover { background: var(--primary); color: #000; box-shadow: 0 0 30px var(--primary); }
+
+        /* Checkout Quantum View */
+        #checkoutModal {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.96);
+            backdrop-filter: blur(50px); z-index: 3000; display: none;
+            overflow-y: auto; padding: 15px;
+        }
+        .checkout-engine {
+            width: 100%; max-width: 1100px; background: var(--card-bg); 
+            border: 1px solid var(--primary); border-radius: 40px; padding: 30px; 
+            margin: 50px auto; display: flex; flex-direction: column; gap: 30px;
+        }
+        @media (min-width: 992px) { .checkout-engine { display: grid; grid-template-columns: 1.2fr 1fr; padding: 60px; } }
+
+        /* System Notifications */
+        .toast-quantum {
+            position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+            background: var(--primary); color: #000; padding: 14px 40px;
+            border-radius: 100px; font-weight: 900; z-index: 4000; display: none;
+            box-shadow: 0 10px 40px rgba(212,175,55,0.4);
+        }
+
+        .hidden { display: none !important; }
+        .section-title { text-align: center; font-size: clamp(1.8rem, 6vw, 3.5rem); margin: 40px 0; font-family: var(--font-mega); color: var(--primary); }
+    </style>
+</head>
+<body>
+
+<canvas id="quantum-canvas"></canvas>
+
+<header>
+    <div class="brand">EGY FASHION // 10D</div>
+    <nav style="display:none; gap:25px;" id="desktopNav">
+        <span onclick="navigate('home')" style="cursor:pointer; font-weight:900">الرئيسية</span>
+        <span onclick="navigate('women')" style="cursor:pointer; font-weight:900">حريمي</span>
+        <span onclick="navigate('men')" style="cursor:pointer; font-weight:900">رجالي</span>
+    </nav>
+    <div style="display:flex; gap:18px; align-items:center;">
+        <i class="fas fa-adjust" id="themeBtn" style="cursor:pointer"></i>
+        <div onclick="openCheckout()" style="position:relative; cursor:pointer">
+            <i class="fas fa-shopping-bag" style="font-size:1.2rem"></i>
+            <span id="cartBadge" style="position:absolute; top:-10px; right:-10px; background:var(--primary); color:#000; width:20px; height:20px; border-radius:50%; font-size:10px; font-weight:900; display:flex; align-items:center; justify-content:center;">0</span>
+        </div>
+    </div>
+</header>
+
+<div id="homeView">
+    <section class="hero-10d">
+        <div data-tilt>
+            <h1 class="hero-title animate__animated animate__pulse animate__infinite">EGY<br>FASHION</h1>
+            <p style="letter-spacing:10px; opacity:0.4; font-size: 0.8rem; margin-top:20px">FUTURE_LOAD_2026</p>
+        </div>
+    </section>
+</div>
+
+<main id="shopView">
+    <div id="womenSection">
+        <h2 class="section-title">WOMEN // حريمي</h2>
+        <div class="mega-grid" id="womenGrid"></div>
+    </div>
+    <div id="menSection">
+        <h2 class="section-title">MEN // رجالي</h2>
+        <div class="mega-grid" id="menGrid"></div>
+    </div>
+</main>
+
+<section id="contactView" class="hidden" style="padding:120px 20px;">
+    <div class="card-quantum" style="max-width:750px; margin:0 auto; padding:40px;">
+        <h2 style="font-family:var(--font-mega); margin-bottom:30px">CONNECT_SIGNAL</h2>
+        <input type="text" id="cName" placeholder="الاسم" class="btn-quantum" style="text-align:right; margin-bottom:15px; color:#fff">
+        <textarea id="cMsg" placeholder="الرسالة" class="btn-quantum" style="text-align:right; height:150px; color:#fff"></textarea>
+        <button class="btn-quantum" onclick="sendContact()" style="background:var(--primary); color:#000">إرسال</button>
+    </div>
+</section>
+
+<div id="checkoutModal">
+    <div class="checkout-engine">
+        <div>
+            <h2 style="font-family:var(--font-mega); margin-bottom:20px">CART_SYSTEM</h2>
+            <div id="cartItemsList" style="max-height: 400px; overflow-y: auto;"></div>
+        </div>
+        <div style="border-top:1px solid rgba(212,175,55,0.1); padding-top:25px;">
+            <h3 style="margin-bottom:20px">ORDER_SUMMARY</h3>
+            <div style="display:flex; justify-content:space-between; margin-bottom:10px; opacity:0.6"><span>SUBTOTAL</span> <span id="subtotal">0</span></div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:25px; font-size:1.8rem; font-weight:900; color:var(--primary)"><span>TOTAL</span> <span id="grandtotal">0</span></div>
+            <button class="btn-quantum" id="payBtn" style="background:var(--primary); color:#000; font-size:1.1rem">EXECUTE_PAYMENT</button>
+            <p onclick="closeCheckout()" style="text-align:center; margin-top:20px; cursor:pointer; opacity:0.3">_ BACK_TO_STORE</p>
+        </div>
+    </div>
+</div>
+
+<div id="toast" class="toast-quantum"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+    // --- ZERO DATA LOSS: 18 PRODUCTS ---
+    const womenProducts = [
+        { id: 1, name: "فستان كتان مصري", price: 1250, img: "https://tse4.mm.bing.net/th/id/OIP.vurQD28Q5L7a861oswnJKwHaLH?pid=Api" },
+        { id: 2, name: "بلوزة حرير واسعة", price: 890, img: "https://tse4.mm.bing.net/th/id/OIP.MKzAu24evXntie68miK8nwHaHa?pid=Api" },
+        { id: 3, name: "جاكيت جينز عصري", price: 1600, img: "https://tse1.mm.bing.net/th/id/OIP.4O7tFV3XyS1KQUXKJG6pSAHaE7?pid=Api" },
+        { id: 4, name: "تنورة ميدي بليسه", price: 720, img: "https://tse1.mm.bing.net/th/id/OIP.bhbUqZ9NJ_71dbJfIkoC3AHaHa?pid=Api" },
+        { id: 5, name: "كارديجان صوف ناعم", price: 1150, img: "https://tse1.mm.bing.net/th/id/OIP.KKUiTGkhBF1FqbwXnUlyMwHaKA?pid=Api" },
+        { id: 6, name: "فساتين سهرة أنيقة", price: 2350, img: "https://tse3.mm.bing.net/th/id/OIP.K0CH5anNu07vUpTdEClyBAHaKU?pid=Api" },
+        { id: 13, name: "طقم كاجوال كتان", price: 1850, img: "https://tse3.mm.bing.net/th/id/OIP.jBtJ_hBW30wzgjZdSK41tQHaJ2?pid=Api" },
+        { id: 14, name: "عباية سوداء أنيقة", price: 2100, img: "https://tse4.mm.bing.net/th/id/OIP.dOjoE5-Z-GW7UCEHpQl4iAHaHa?pid=Api" },
+        { id: 15, name: "بنطلون واسع", price: 980, img: "https://tse1.mm.bing.net/th/id/OIP.jKLnC-Y5HAgav2J7EoXhTgHaJ5?pid=Api" }
+    ];
+    const menProducts = [
+        { id: 7, name: "قميص كلاسيكي قطني", price: 950, img: "https://tse2.mm.bing.net/th/id/OIP.JTStnkz6iHGCHTvhDYJB_gHaIS?pid=Api" },
+        { id: 8, name: "بنطلون جينز رجالي", price: 1280, img: "https://tse3.mm.bing.net/th/id/OIP.9Pm0j3UNa7xXhtL2LyglmwHaHa?pid=Api" },
+        { id: 9, name: "بلوفر صوف بزخارف", price: 1450, img: "https://tse4.mm.bing.net/th/id/OIP.lLtH3gQx3eodKjk1g9hEHAHaHa?pid=Api" },
+        { id: 10, name: "جاكيت جلدي عصري", price: 2200, img: "https://tse1.mm.bing.net/th/id/OIP.kOAAhMmDh4ZcXfPmcQ8S4wAAAA?pid=Api" },
+        { id: 11, name: "تي شيرت ترابي", price: 490, img: "https://tse4.mm.bing.net/th/id/OIP.VT_uEhF3aTFBD36p2zYG9QHaLF?pid=Api" },
+        { id: 12, name: "بدلة رسمية عصرية", price: 3250, img: "https://tse2.mm.bing.net/th/id/OIP.OXXi2idrBmrmMOe0708zRwHaII?pid=Api" },
+        { id: 16, name: "جزم رياضية فاخرة", price: 1650, img: "https://tse1.mm.bing.net/th/id/OIP.mijjIxqRBRMyTEhNHbeFGAHaF9?pid=Api" },
+        { id: 17, name: "كاروهات شتوية مريحة", price: 1350, img: "https://tse3.mm.bing.net/th/id/OIP.UI257hiXCeYxTcidS1_1pwHaLH?pid=Api" },
+        { id: 18, name: "تيشيرت هاي كول", price: 620, img: "https://tse2.mm.bing.net/th/id/OIP.QDKPrCzbJzjKcHEBGnj0MwHaJ3?pid=Api" }
+    ];
+
+    let cart = [];
+
+    // --- MOTION ENGINE (Three.js) ---
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, 0.1, 1000);
+    const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('quantum-canvas'), antialias: true, alpha: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    const starGeo = new THREE.BufferGeometry();
+    const starPts = [];
+    for(let i=0; i<3000; i++) starPts.push(THREE.MathUtils.randFloatSpread(1200), THREE.MathUtils.randFloatSpread(1200), THREE.MathUtils.randFloatSpread(1200));
+    starGeo.setAttribute('position', new THREE.Float32BufferAttribute(starPts, 3));
+    const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xd4af37, size: 1 }));
+    scene.add(stars); camera.position.z = 1;
+    function animate() { requestAnimationFrame(animate); stars.rotation.y += 0.0006; renderer.render(scene, camera); } animate();
+
+    // --- SYSTEM LOGIC ---
+    function init() {
+        if(window.innerWidth > 768) document.getElementById('desktopNav').style.display = 'flex';
+        const wg = document.getElementById('womenGrid'); const mg = document.getElementById('menGrid');
+        const create = (p) => {
+            const d = document.createElement('div'); d.className = 'card-quantum';
+            d.innerHTML = `<img src="${p.img}" class="card-img"><h3>${p.name}</h3><div style="color:var(--primary); font-weight:900; margin:8px 0">${p.price} ج.م</div><button class="btn-quantum" onclick="add(${p.id})">CAPTURE_BAG</button>`;
+            return d;
+        };
+        womenProducts.forEach(p => wg.appendChild(create(p)));
+        menProducts.forEach(p => mg.appendChild(create(p)));
+        if(window.innerWidth > 768) VanillaTilt.init(document.querySelectorAll(".card-quantum"), { max: 12, speed: 400 });
+    }
+
+    function add(id) {
+        const p = [...womenProducts, ...menProducts].find(x => x.id === id);
+        cart.push(p); updateCart(); showToast(`_ITEM_LOADED: ${p.name}`);
+    }
+
+    function updateCart() {
+        document.getElementById('cartBadge').innerText = cart.length;
+        const list = document.getElementById('cartItemsList');
+        list.innerHTML = cart.map((i, idx) => `<div style="display:flex; justify-content:space-between; padding:12px 0; border-bottom:1px solid rgba(255,255,255,0.05)"><span>${i.name}</span><b>${i.price} ج.م <i class="fas fa-trash" onclick="remove(${idx})" style="color:red; margin-right:12px; cursor:pointer"></i></b></div>`).join('');
+        const total = cart.reduce((s, i) => s + i.price, 0);
+        document.getElementById('subtotal').innerText = total + " EGP";
+        document.getElementById('grandtotal').innerText = total + " EGP";
+    }
+
+    function remove(idx) { cart.splice(idx, 1); updateCart(); }
+    function openCheckout() { if(cart.length > 0) document.getElementById('checkoutModal').style.display = 'block'; else showToast("BAG_EMPTY!"); }
+    function closeCheckout() { document.getElementById('checkoutModal').style.display = 'none'; }
+
+    document.getElementById('payBtn').onclick = function() {
+        this.innerText = "AUTHENTICATING...";
+        setTimeout(() => {
+            document.body.innerHTML = `<div style="height:100vh; display:flex; align-items:center; justify-content:center; text-align:center; background:#000; color:var(--primary); font-family:var(--font-mega); padding:30px;"><div><i class="fas fa-check-double animate__animated animate__zoomIn" style="font-size:5rem"></i><h1 style="margin-top:25px">SYSTEM_ORDER_SUCCESS</h1><button class="btn-quantum" onclick="location.reload()" style="margin-top:40px; width:220px; background:var(--primary); color:#000">REBOOT_STORE</button></div></div>`;
+        }, 2000);
+    };
+
+    function navigate(v) {
+        document.getElementById('homeView').classList.toggle('hidden', v === 'contact');
+        document.getElementById('shopView').classList.toggle('hidden', v === 'contact');
+        document.getElementById('contactView').classList.toggle('hidden', v !== 'contact');
+        if(v === 'women') document.getElementById('womenSection').scrollIntoView({behavior:'smooth'});
+        if(v === 'men') document.getElementById('menSection').scrollIntoView({behavior:'smooth'});
+        if(v === 'home') window.scrollTo({top:0, behavior:'smooth'});
+    }
+
+    function showToast(m) { const t = document.getElementById('toast'); t.innerText = m; t.style.display = 'block'; setTimeout(()=>t.style.display='none', 2500); }
+    
+    document.getElementById('themeBtn').onclick = () => {
+        const t = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', t);
+    };
+
+    window.addEventListener('resize', () => { renderer.setSize(window.innerWidth, window.innerHeight); camera.aspect = window.innerWidth/window.innerHeight; camera.updateProjectionMatrix(); });
+    init();
+</script>
+</body>
+</html>
